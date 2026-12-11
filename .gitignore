@@ -1,0 +1,13 @@
+*
+!.gitignore
+!.nojekyll
+!index.html
+!estilo.css
+!lata.js
+!loja.js
+!desktop.png
+!media/
+!media/*.png
+!media/*.woff2
+!licencas/
+!licencas/*.txt

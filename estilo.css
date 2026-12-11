@@ -1,0 +1,119 @@
+@font-face{font-family:Marca;src:url(media/bagel-fat-one.woff2)}
+@font-face{font-family:Principal;src:url(media/paytone-one.woff2)}
+@font-face{font-family:Corpo;src:url(media/dm-sans.woff2);font-weight:100 1000}
+:root{--tinta:#003f37;--creme:#fffef1;--sol:#ffe14c;color:var(--tinta);background:var(--creme);font:16px Corpo,sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+a,button{color:inherit;text-decoration:none}
+button,summary{font:inherit;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;background:none;border:0;font-weight:800;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-3px)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+svg{width:1.5em;height:1.5em;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;fill:none;flex:none}
+.icones{position:absolute;width:0;height:0}
+.limite{width:min(86%,1390px);margin:auto}
+.capa{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#97f6fa55,transparent 65%),url(media/praia.png) center/100% 100% no-repeat,#69d7fc}
+header,.destaque,nav,.chamada,.comprar,.vantagens,.vantagens div,footer>div,.linha,.topo,.total{display:flex;align-items:center}
+header{justify-content:space-between;height:clamp(90px,8vw,122px);position:relative;z-index:3}
+.logo{font:clamp(36px,3.6vw,58px)/1 Marca;letter-spacing:-.06em;transform:translateY(-.09em) rotate(-4deg);display:inline-block;color:var(--creme)}
+.logo sup{font:700 .25em Corpo;vertical-align:top;display:inline-block;margin:.76em 0 0 .26em}
+nav{gap:clamp(24px,3.3vw,55px);position:absolute;left:50%;transform:translateX(-50%);font-weight:750}
+nav a{padding:9px 0;position:relative}
+nav a:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:currentColor;transform:scaleX(0);transition:transform .2s}
+nav:not(:hover) a:first-child:after,nav a:hover:after{transform:scaleX(1)}
+.sacola{gap:9px;background:var(--creme);font-size:15px;border-radius:99px;padding:13px 17px 13px 21px}
+.sacola span{background:var(--tinta);color:white;border-radius:2em;min-width:23px;padding:3px;font-size:13px}
+.destaque{min-height:clamp(570px,calc(89svh - 8vw),850px);padding-bottom:5vw;position:relative}
+.texto{position:relative;width:51%;z-index:2}
+.chamada{font-size:clamp(12px,1.04vw,17px);font-weight:850;letter-spacing:.105em;text-transform:uppercase;gap:11px}
+.chamada svg{width:2.15em;height:2.15em;color:var(--sol);stroke-width:2.6}
+h1,h2{font-family:Principal,sans-serif;font-weight:400;letter-spacing:-.045em;word-spacing:.055em}
+h1{font-size:min(7.8vw,128px);line-height:.99;color:var(--creme);margin:.1em 0 .41em -.045em}
+h1 span{position:relative}
+h1 svg{position:absolute;left:.04em;bottom:-.085em;width:103%;height:.22em;color:var(--sol)}
+p{font-size:clamp(17px,1.4vw,23px);line-height:1.48;letter-spacing:-.017em;font-weight:520;max-width:23em}
+.comprar{gap:clamp(20px,2vw,31px);margin-top:clamp(26px,2.45vw,38px);font-size:clamp(15px,1.23vw,19px)}
+.comprar strong{font-size:1.22em;letter-spacing:-.04em}
+.acao{gap:1.45em;background:var(--sol);border-radius:4em;padding:1.08em 1.65em;font-size:clamp(17px,1.3vw,21px);letter-spacing:-.02em}
+.acao:hover{background:#ffec79}
+.acao svg{stroke-width:2.3;width:1.34em;height:1.34em}
+.vitrine{width:53%;position:absolute;right:-2%;top:0;bottom:3.3vw;isolation:isolate}
+.modelo,.agua,.fruta,.selo,.girar{position:absolute;user-select:none}
+.modelo{left:52%;top:46%;transform:translate(-50%,-50%);height:min(100%,48vw,810px);aspect-ratio:.8;cursor:grab;touch-action:pan-y;background:url(media/lata.png) center/contain no-repeat;outline-offset:-30px;border-radius:40%}
+.modelo:active{cursor:grabbing}
+.modelo.ativo{background:none}
+canvas{width:100%;height:100%;display:block}
+.girar{gap:9px;bottom:2%;left:52%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:720;display:none;padding:8px}
+.girar:hover{transform:translateX(-50%) scale(1.06)}
+.girar svg{width:29px}
+.ativo~.girar{display:flex}
+.selo{top:9%;left:15%;width:20%;height:auto;transform:rotate(-14deg);pointer-events:none}
+.selo text{font:900 12.5px Corpo;letter-spacing:1.4px;text-anchor:middle}
+.agua{z-index:-2;width:120%;top:17%;left:-4%;height:80%;pointer-events:none;transform:rotate(6deg)}
+.fruta{aspect-ratio:1/1;background:url(media/cocos.png) left center/200% auto no-repeat;pointer-events:none}
+.fruta1{width:29%;top:59%;left:2%;transform:rotate(-15deg);animation:boiar 6s ease-in-out infinite}
+.fruta2{width:20%;right:0;top:35%;background-position:right center;transform:rotate(5deg);animation:boiar 5s -3s ease-in-out infinite}
+@keyframes boiar{50%{translate:0 -11px;rotate:5deg}}
+.onda{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(24px,3.15vw,60px);pointer-events:none}
+.vantagens{justify-content:space-between;padding:2.5vw 0 5.2vw;gap:20px}
+.vantagens div{gap:14px;font-size:clamp(15px,1.32vw,23px);font-weight:750;letter-spacing:-.03em}
+.vantagens svg{width:2.25em;height:2.25em;stroke-width:2.45}
+.sobre,#duvidas{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.sobre{border-radius:42px;overflow:hidden;background:#def77a;padding:6%}
+.sobre .chamada svg{color:var(--tinta)}
+h2{font-size:clamp(44px,4.5vw,80px);line-height:1.04}
+.sobre h2{margin:.25em 0 .4em}
+.sobre .acao{background:var(--tinta);color:white;margin-top:30px}
+.latas{position:relative;aspect-ratio:1}
+.latas:before{content:"";position:absolute;inset:5%;background:var(--sol);border-radius:50%}
+.latas img{position:absolute;width:83%;top:-4%;left:-8%;transform:rotate(-26deg);filter:drop-shadow(9px 19px 10px #21482537)}
+.latas img+img{left:26%;top:1%;transform:rotate(4deg)}
+#duvidas{padding:8vw 0 10vw;grid-template-columns:1fr 1.7fr;align-items:start}
+details{border-bottom:1px solid #003f3759}
+summary{padding:1.1em 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(18px,1.5vw,23px);font-weight:750}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.4em;font-weight:450}
+details[open] summary:after{content:'−'}
+details p{max-width:38em;padding-bottom:24px;font-size:18px}
+footer{background:var(--tinta);color:var(--creme)}
+footer>div{padding:40px 0;justify-content:space-between;gap:20px}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;inset:0 0 0 auto;margin:0;padding:32px;color:inherit;width:min(100%,430px);max-width:none;height:100%;max-height:none;background:var(--creme)}
+dialog::backdrop{background:#002f3c69;backdrop-filter:blur(4px)}
+.topo,.total{justify-content:space-between}
+.topo h2{font-size:34px}
+#fechar{font-size:32px;width:40px;height:40px}
+.linha{padding:40px 0;gap:16px}
+.linha img{width:30%;background:#cff1ff;border-radius:18px}
+.linha p{font-size:16px;margin:5px 0 12px}
+.quantidade{display:inline-flex;align-items:center;border:1px solid;border-radius:40px}
+.quantidade button{width:40px;height:40px;font-size:21px}
+output{min-width:28px;text-align:center}
+.total{font-size:22px;border-top:1px solid #003f3766;padding:25px 0}
+dialog .acao{width:100%}
+small{display:block;text-align:center;margin-top:15px}
+.vazia p{margin:36px 0}
+@media(max-width:960px){
+ .limite{width:91%}.comprar{gap:14px}.acao{padding:1em 1.2em;gap:1em}.texto p{max-width:21em}
+ .vantagens div{gap:7px}.vantagens{gap:10px}.destaque{min-height:530px}
+}
+@media(max-width:760px){
+ .capa{background-size:100% 100%,auto 100%;background-position:center,69% center}
+ .limite{width:89%}header{height:76px}nav{display:none}.logo{font-size:35px}.sacola{padding:10px 14px;font-size:14px;gap:7px}
+ .destaque{flex-direction:column;gap:5px;padding:22px 0 52px}
+ .texto{width:100%;text-align:center}.chamada,.comprar{justify-content:center}
+ .chamada{font-size:11px;gap:8px}h1{font-size:min(14.4vw,88px);line-height:1;margin:.14em 0 .46em}
+ .texto p{font-size:16px;margin:auto;max-width:23em}.comprar{margin-top:21px;gap:17px}
+ .acao{font-size:16px;padding:15px 20px;gap:14px}.comprar span{font-size:14px}
+ .vitrine{width:min(100%,490px);height:min(101vw,510px);position:relative;right:auto;bottom:auto}
+ .modelo{height:100%;top:50%;left:50%}.selo{width:22%;left:6%;top:14%}.fruta1{left:-4%;top:63%;width:30%}.fruta2{right:-4%;width:22%}
+ .agua{left:-12%;width:126%;height:76%}.girar{bottom:-4%;left:50%;font-size:13px;background:#fffef1ee;padding:5px 13px;border-radius:25px}
+ .vantagens{display:grid;grid-template-columns:1fr 1fr;padding:28px 0 42px;gap:20px 8px}.vantagens div{font-size:14px}.vantagens svg{width:28px}
+ .sobre,#duvidas{grid-template-columns:1fr;gap:20px}.sobre{text-align:center;padding:24px 21px 36px;border-radius:30px}.latas{width:90%;margin:auto}
+ .sobre p{margin:auto}h2{font-size:clamp(34px,9vw,51px)}#duvidas{padding:60px 0}
+ footer>div{flex-direction:column;text-align:center;font-size:14px}dialog{padding:24px}
+}
+@media(max-width:370px){.comprar{gap:10px}.comprar .acao{padding:14px;gap:7px}.vantagens div{font-size:12px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
